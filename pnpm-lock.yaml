@@ -74,9 +74,6 @@ importers:
       cli:
         specifier: workspace:*
         version: link:../../packages/cc/cli
-      tar:
-        specifier: ^8.1.12
-        version: 8.1.12
 
   apps/cpm-registry:
     dependencies:
@@ -135,6 +132,8 @@ importers:
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
+
+  apps/cpm-tool: {}
 
   apps/cpm-web:
     dependencies:
@@ -270,11 +269,7 @@ importers:
         specifier: ^8.1.6
         version: 8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
 
-  packages/cc/cli:
-    devDependencies:
-      tar:
-        specifier: ^8.1.12
-        version: 8.1.12
+  packages/cc/cli: {}
 
   packages/chungmaps-contract:
     dependencies:
@@ -5380,10 +5375,6 @@ packages:
   tar-stream@2.2.0:
     resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==}
     engines: {node: '>=6'}
-
-  tar@8.1.12:
-    resolution: {integrity: sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==}
-    engines: {node: '>=22'}
 
   tiny-invariant@1.3.3:
     resolution: {integrity: sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==}
@@ -11160,8 +11151,6 @@ snapshots:
       fs-constants: 1.0.0
       inherits: 2.0.4
       readable-stream: 3.6.2
-
-  tar@8.1.12: {}
 
   tiny-invariant@1.3.3: {}
 
