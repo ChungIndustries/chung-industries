@@ -13,7 +13,7 @@
     "test:lua": "lua tests/run.lua"
   },
   "devDependencies": {
-    "tar": "^7.5.2"
+    "tar": "^8.0.2"
   },
   "nx": {
     "tags": [
