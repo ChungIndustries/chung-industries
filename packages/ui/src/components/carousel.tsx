@@ -54,23 +54,30 @@ function Carousel({
     plugins,
   );
 
+  // Same as https://github.com/shadcn-ui/ui/pull/11812; matches upstream once that merges.
   const subscribe = React.useCallback(
-    (onChange: () => void) => {
-      api?.on("reInit", onChange);
-      api?.on("select", onChange);
+    (onStoreChange: () => void) => {
+      if (!api) {
+        return () => {};
+      }
+
+      api.on("reInit", onStoreChange);
+      api.on("select", onStoreChange);
 
       return () => {
-        api?.off("reInit", onChange);
-        api?.off("select", onChange);
+        api.off("reInit", onStoreChange);
+        api.off("select", onStoreChange);
       };
     },
     [api],
   );
+
   const canScrollPrev = React.useSyncExternalStore(
     subscribe,
     () => api?.canScrollPrev() ?? false,
     () => false,
   );
+
   const canScrollNext = React.useSyncExternalStore(
     subscribe,
     () => api?.canScrollNext() ?? false,
