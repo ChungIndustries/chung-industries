@@ -1,17 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Button } from "@workspace/ui/components/button";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@workspace/ui/components/input-group";
+import { InputGroup, InputGroupInput, InputGroupLabel } from "@workspace/ui/components/input-group";
 import { Separator } from "@workspace/ui/components/separator";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { Search } from "lucide-react";
-import { Fragment, useState } from "react";
+import { Fragment, useId, useState } from "react";
 
 import { HeroTerminal } from "@/landing-page/components/hero-terminal";
 import { tryPackagesQueryOptions } from "@/package/queries";
 
 function HeroSearch() {
   const navigate = useNavigate();
+  const inputId = useId();
   const [query, setQuery] = useState("");
 
   return (
@@ -24,16 +25,17 @@ function HeroSearch() {
       }}
     >
       <InputGroup className="bg-card dark:bg-card h-11 flex-1">
-        <InputGroupAddon>
+        <InputGroupLabel htmlFor={inputId}>
           <Search aria-hidden="true" />
-        </InputGroupAddon>
+          <span className="sr-only">Search packages</span>
+        </InputGroupLabel>
         <InputGroupInput
+          id={inputId}
           type="search"
           name="q"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search packages"
-          aria-label="Search packages"
           className="!text-base"
         />
       </InputGroup>

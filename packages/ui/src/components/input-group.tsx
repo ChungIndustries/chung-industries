@@ -22,7 +22,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
+  "flex h-auto items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none group-data-[disabled=true]/input-group:opacity-50 [&>kbd]:rounded-[calc(var(--radius)-5px)] [&>svg:not([class*='size-'])]:size-4",
   {
     variants: {
       align: {
@@ -46,18 +46,33 @@ function InputGroupAddon({
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
-    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- mouse convenience only; the input is focusable itself
     <div
       role="group"
       data-slot="input-group-addon"
       data-align={align}
       className={cn(inputGroupAddonVariants({ align }), className)}
-      onClick={(e) => {
-        if ((e.target as HTMLElement).closest("button")) {
-          return;
-        }
-        e.currentTarget.parentElement?.querySelector("input")?.focus();
-      }}
+      {...props}
+    />
+  );
+}
+
+/**
+ * An addon that labels the group's control, so clicking it focuses the control
+ * natively. Use it for icons and text; use InputGroupAddon to hold buttons.
+ */
+function InputGroupLabel({
+  className,
+  align = "inline-start",
+  htmlFor,
+  ...props
+}: React.ComponentProps<"label"> &
+  VariantProps<typeof inputGroupAddonVariants> & { htmlFor: string }) {
+  return (
+    <label
+      htmlFor={htmlFor}
+      data-slot="input-group-label"
+      data-align={align}
+      className={cn(inputGroupAddonVariants({ align }), "cursor-text", className)}
       {...props}
     />
   );
@@ -139,6 +154,7 @@ export {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
+  InputGroupLabel,
   InputGroupText,
   InputGroupTextarea,
 };
