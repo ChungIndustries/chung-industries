@@ -6,9 +6,9 @@
   "author": "chrille0313",
   "type": "module",
   "scripts": {
-    "dev": "CLOUDFLARE_DEV_REGISTRY_PATH=../../.cloudflare/dev-registry vite",
+    "dev": "vite",
     "build": "vite build",
-    "preview": "CLOUDFLARE_DEV_REGISTRY_PATH=../../.cloudflare/dev-registry vite preview",
+    "preview": "vite preview",
     "deploy": "vite build && cf deploy --prebuilt",
     "gen-routes": "tsr generate",
     "lint": "oxlint",
@@ -54,14 +54,5 @@
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
-  },
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{projectRoot}/.cloudflare/output"
-        ]
-      }
-    }
   }
 }

@@ -44,11 +44,9 @@ Following the workspace convention, each domain lives directly under `src/`:
 ## Developing
 
 Requires the registry Worker for data: `nx dev cpm-registry` in one terminal, `nx dev cpm-web` in
-another. The site reaches the registry over the `REGISTRY` service binding: local Workers find each
-other through a dev registry folder, and because Wrangler and the Cloudflare Vite plugin default to
-different ones, the `dev` and `preview` scripts of every Worker set `CLOUDFLARE_DEV_REGISTRY_PATH`
-to the repo's `.cloudflare/dev-registry`. Start the servers through those scripts; otherwise the
-binding answers 503 `Worker "cpm-registry" not found`.
+another. The site reaches the registry over the `REGISTRY` service binding, which local Workers
+resolve through a dev registry they share automatically. Without the registry running, the binding
+answers 503 `Worker "cpm-registry" not found`.
 
 `pnpm run build` followed by `pnpm run preview` serves the production build the same way.
 
@@ -56,11 +54,10 @@ Tests cover the pure logic (result paging, bundle parsing, JSend unwrapping): `n
 
 ## Configuration and deployment
 
-The Worker is configured in [`cloudflare.config.ts`](cloudflare.config.ts), which Cloudflare Vite
-plugin 2 reads instead of a `wrangler.toml`. `vite build` writes the Worker, its assets, and the
-resolved configuration to `.cloudflare/output`, and `cf deploy --prebuilt` uploads that folder
-(Wrangler cannot deploy it). Check a build without credentials or uploading anything with
-`pnpm exec cf deploy --prebuilt --dry-run`.
+The Worker is configured in [`cloudflare.config.ts`](cloudflare.config.ts). `vite build` writes the
+Worker, its assets, and the resolved configuration to `.cloudflare/output`, and
+`cf deploy --prebuilt` uploads that folder. Check a build without credentials or uploading anything
+with `pnpm exec cf deploy --prebuilt --dry-run`.
 
 Deploys are release-gated: a release that includes `cpm-web` runs the `deploy` script through
 [`deploy-worker.yml`](../../.github/workflows/deploy-worker.yml), which can also be started by hand.

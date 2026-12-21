@@ -491,7 +491,7 @@ export function registerPackageRoutes(app: App): void {
       // Java-side decompression for free without any zone compression rules.
       // Only opt in for clients that asked. In production the edge normalises
       // Accept-Encoding to "br, gzip" and transcodes for the real client; locally
-      // wrangler does not transcode, so identity clients see gzip under dev only.
+      // the local runtime does not transcode, so identity clients see gzip under dev only.
       const acceptsGzip = /\bgzip\b/i.test(c.req.header("accept-encoding") ?? "");
       return serveImmutable(c, () => serviceFor(c.env).readBundle(name, version), {
         "Content-Type": "application/octet-stream",

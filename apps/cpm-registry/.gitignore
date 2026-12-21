@@ -1,7 +1,10 @@
-# Wrangler local state (miniflare D1/R2 data, build cache)
+# Build output, generated types and local state (miniflare D1/R2 data)
+.cloudflare/
+
+# Local state left over from Wrangler, which this project used before
 .wrangler/
 
-# Local dev secrets for `wrangler dev`
+# Local dev secrets for `vite dev`
 .dev.vars
 .dev.vars.*
 

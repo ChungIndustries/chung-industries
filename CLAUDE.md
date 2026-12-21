@@ -19,7 +19,7 @@ NX + pnpm monorepo.
 ## Environment & secrets
 
 - Each deployable validates its env once in an `env.ts` (zod handles defaults, coercion, validation) and exports a typed `env`. Nothing else reads `process.env` / `import.meta.env`.
-- Workers read non-secret config from `wrangler.toml` vars (`cloudflare.config.ts` in `cpm-web`, which deploys with `cf` instead of Wrangler); secrets come from `.dev.vars` locally and `wrangler secret put` in production.
+- Workers are configured in `cloudflare.config.ts` and use the `cf` CLI, not Wrangler. Non-secret config goes there; secrets are declared there by name, with values from `.dev.vars` locally and `cf workers secrets update` in production.
 
 ## Branching & releases
 

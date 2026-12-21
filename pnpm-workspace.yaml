@@ -7,6 +7,3 @@ allowBuilds:
   msw: false
   nx: true
   "@nx/js": true
-# Runs package scripts in pnpm's own cross-platform shell, so the inline
-# environment variables in the Workers' dev scripts also work on Windows.
-shellEmulator: true

@@ -32,19 +32,19 @@ The spec embeds the version from `package.json` (stamped by the release PR) and 
 ## Getting started
 
 1. Install dependencies: `pnpm install`
-2. Configuration lives in [`wrangler.toml`](wrangler.toml). The runtime bindings (`DB`, `BUCKET`) are declared there. `wrangler dev` provisions local miniflare D1/R2 automatically. The `Env` type the code uses is generated from `wrangler.toml` into `worker-configuration.d.ts` by `pnpm gen-types`; rerun it (and commit the result) whenever bindings change. Auth needs four secrets, validated in [`src/env.ts`](src/env.ts) and read from a gitignored `.dev.vars` locally (`wrangler secret put` in production): `BETTER_AUTH_SECRET` (any 32+ char random string locally), `BETTER_AUTH_URL`, and `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` from a GitHub OAuth App whose callback is `<BETTER_AUTH_URL>/auth/callback/github`. `BETTER_AUTH_URL` is the **website's** origin, not this Worker's: the cpm-web app proxies `/auth/*` here over its service binding so the whole browser flow stays on one origin (`https://cpm.chungindustries.com` in production, `http://localhost:5173` locally with the cpm-web dev server running alongside `pnpm dev`). Routes that never touch auth work without them.
+2. Configuration lives in [`cloudflare.config.ts`](cloudflare.config.ts). The runtime bindings (`DB`, `BUCKET`) and the names of the secrets are declared there. The dev server provisions local miniflare D1/R2 automatically, under `.cloudflare/state`. The `Env` type the code uses is inferred from that file; `pnpm typecheck` refreshes the generated types first (`pnpm gen-types` does only that), and nothing generated is committed. Auth needs four secrets, validated in [`src/env.ts`](src/env.ts) and read from a gitignored `.dev.vars` locally (`cf workers secrets update <NAME> --worker cpm-registry --type secret_text` in production): `BETTER_AUTH_SECRET` (any 32+ char random string locally), `BETTER_AUTH_URL`, and `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` from a GitHub OAuth App whose callback is `<BETTER_AUTH_URL>/auth/callback/github`. `BETTER_AUTH_URL` is the **website's** origin, not this Worker's: the cpm-web app proxies `/auth/*` here over its service binding so the whole browser flow stays on one origin (`https://cpm.chungindustries.com` in production, `http://localhost:5173` locally with the cpm-web dev server running alongside `pnpm dev`). Routes that never touch auth work without them.
 3. Apply the D1 schema locally: `pnpm db:migrate` (adds migrations under [`migrations/`](migrations)).
-4. Run locally: `pnpm dev` (`wrangler dev`, local D1 + R2). Use the script rather than `wrangler dev` directly: it sets `CLOUDFLARE_DEV_REGISTRY_PATH`, which cpm-web and docs need to find this Worker.
-5. Check the Worker bundles: `pnpm build` (`wrangler deploy --dry-run`).
+4. Run locally: `pnpm dev` (Vite with the Cloudflare plugin, local D1 + R2), on http://localhost:8787.
+5. Check the Worker bundles: `pnpm build`, then `pnpm exec cf deploy --prebuilt --dry-run` to check the deploy without credentials.
 6. Generate the OpenAPI spec: `pnpm gen-docs` (writes `openapi.yaml`).
 
 ## Deployment
 
-Deployment is release-gated: merging the release PR runs [`release.yml`](../../.github/workflows/release.yml), and when the release includes cpm-registry (a `cpm-registry@{version}` tag was created), it calls [`deploy-cpm-registry.yml`](../../.github/workflows/deploy-cpm-registry.yml) to apply remote D1 migrations and run `wrangler deploy`. Ordinary merges to `main` do not deploy. For a manual deploy or redeploy of current `main`, run the "Deploy CPM Registry" workflow from the Actions tab (`workflow_dispatch`).
+Deployment is release-gated: merging the release PR runs [`release.yml`](../../.github/workflows/release.yml), and when the release includes cpm-registry (a `cpm-registry@{version}` tag was created), it calls [`deploy-worker.yml`](../../.github/workflows/deploy-worker.yml) to apply remote D1 migrations and run `cf deploy`. Ordinary merges to `main` do not deploy. For a manual deploy or redeploy of current `main`, run the "Deploy Worker" workflow from the Actions tab (`workflow_dispatch`).
 
 First-time setup (one-off, on your Cloudflare account):
 
-1. `wrangler d1 create cpm-registry` and paste the printed `database_id` into `wrangler.toml`.
-2. `wrangler r2 bucket create cpm-registry-tarballs`.
+1. `cf d1 create --name cpm-registry` and paste the printed id into `cloudflare.config.ts` and the two `db:migrate` scripts in `package.json`.
+2. `cf r2 buckets create --name cpm-registry-tarballs`.
 3. Add repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts + D1 + R2 edit, plus Workers Routes edit on the `chungindustries.com` zone so deploys can attach the custom domains) and `CLOUDFLARE_ACCOUNT_ID`.
-4. Apply migrations and deploy once by hand if you like: `pnpm db:migrate:remote` then `pnpm run deploy` (`run` is required; pnpm's built-in `deploy` command shadows the script).
+4. Apply migrations and deploy once by hand if you like: `pnpm db:migrate:remote` then `pnpm run deploy` (`run` is required; pnpm's built-in `deploy` command shadows the script). The first deploy of a new Worker has no secrets to keep, so it also needs `--secrets-file <file>` with the four from "Getting started".

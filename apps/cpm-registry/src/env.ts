@@ -1,10 +1,10 @@
 import { z } from "@hono/zod-openapi";
 
 /**
- * Auth secrets, set with `wrangler secret put` in production and `.dev.vars`
- * locally. They are not declared in wrangler.toml, so the generated `Env` type
- * does not carry them; this module is the single place that reads and
- * validates them (repo convention: nothing else touches raw env).
+ * Auth secrets, set with `cf workers secrets update` in production and
+ * `.dev.vars` locally. cloudflare.config.ts declares their names; this module is
+ * the single place that reads and validates them (repo convention: nothing else
+ * touches raw env).
  *
  * Bindings only exist inside a request, so validation runs per request rather
  * than at module scope; the WeakMap keeps it to once per isolate.

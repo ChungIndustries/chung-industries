@@ -6,24 +6,24 @@
   "author": "chrille0313",
   "type": "module",
   "scripts": {
-    "dev": "CLOUDFLARE_DEV_REGISTRY_PATH=../../.cloudflare/dev-registry wrangler dev",
-    "build": "wrangler deploy --dry-run",
-    "deploy": "wrangler deploy",
-    "gen-types": "wrangler types --include-runtime=false",
-    "verify-generated": "pnpm gen-types && git diff --ignore-space-at-eol --exit-code -- worker-configuration.d.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "vite build && cf deploy --prebuilt",
+    "gen-types": "cf workers types",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "pnpm gen-types && tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
     "@scalar/hono-api-reference": "^0.12.34",
     "hono": "^5.0.3"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261217.1",
+    "@cloudflare/vite-plugin": "^2.2.2",
     "@total-typescript/tsconfig": "^1.0.4",
     "@workspace/lint-config": "workspace:*",
+    "cf": "^1.2.0",
     "typescript": "^7.1.2",
-    "wrangler": "^4.176.0"
+    "vite": "^8.4.4"
   }
 }

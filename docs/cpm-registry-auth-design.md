@@ -588,7 +588,7 @@ registry copy) is not silently misleading.
 ### 9.4 Env and bindings
 
 The registry has no `env.ts` today because it had no secrets. Auth introduces four, set with
-`wrangler secret put` and surfaced on the generated `Env` type:
+`cf workers secrets update` and surfaced on the generated `Env` type:
 
 ```ts
 // src/env.ts
@@ -614,7 +614,7 @@ export function parseEnv(env: Env): z.infer<typeof envSchema> {
 }
 ```
 
-`pnpm gen-types` after declaring the secrets in `wrangler.toml`, and commit `worker-configuration.d.ts`.
+Declare the secrets in `cloudflare.config.ts`, which the `Env` type is inferred from.
 
 ### 9.5 Credential resolution
 

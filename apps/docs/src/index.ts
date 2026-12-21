@@ -1,7 +1,7 @@
 import { Scalar } from "@scalar/hono-api-reference";
 import { Hono } from "hono";
 
-// `Env` is generated from wrangler.toml by `pnpm gen-types` (worker-configuration.d.ts),
+// `Env` is inferred from cloudflare.config.ts (`pnpm gen-types` writes .cloudflare/types),
 // so the bindings the code sees cannot drift from the ones the runtime injects.
 const app = new Hono<{ Bindings: Env }>();
 
