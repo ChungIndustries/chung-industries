@@ -21,7 +21,7 @@ enabled = true
 binding = "DB"
 database_name = "cpm-registry"
 # Fill this in with the id printed by `wrangler d1 create cpm-registry`.
-database_id = "c75d46a5-e42e-4cf3-93a0-1218cb7a7685"
+database_id = "73f092b2-4b77-4ae8-a039-ce354bb6f36d"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
