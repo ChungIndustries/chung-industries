@@ -28,11 +28,11 @@ export function PackagesResults({ query }: { query: string }) {
 
   return (
     <div className="mt-4">
-      <p className="text-muted-foreground border-border border-b pb-2.5 text-sm" role="status">
+      <output className="text-muted-foreground border-border block border-b pb-2.5 text-sm">
         <span className="text-foreground font-semibold">{total}</span>{" "}
         {total === 1 ? "package" : "packages"}
         {query && ` matching "${query}"`}
-      </p>
+      </output>
 
       {results.length === 0 ? (
         <Empty>
