@@ -6,10 +6,10 @@
   "author": "chrille0313",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "CLOUDFLARE_DEV_REGISTRY_PATH=../../.cloudflare/dev-registry vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "deploy": "vite build && wrangler deploy",
+    "preview": "CLOUDFLARE_DEV_REGISTRY_PATH=../../.cloudflare/dev-registry vite preview",
+    "deploy": "vite build && cf deploy --prebuilt",
     "gen-routes": "tsr generate",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
@@ -38,7 +38,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "~1.54.2",
+    "@cloudflare/vite-plugin": "^2.2.2",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/router-cli": "^1.168.2",
@@ -48,11 +48,20 @@
     "@types/semver": "^7.8.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@workspace/lint-config": "workspace:*",
+    "cf": "^1.2.0",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
-    "vitest": "^5.1.2",
-    "wrangler": "^4.176.0"
+    "vitest": "^5.1.2"
+  },
+  "nx": {
+    "targets": {
+      "build": {
+        "outputs": [
+          "{projectRoot}/.cloudflare/output"
+        ]
+      }
+    }
   }
 }

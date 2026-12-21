@@ -26,7 +26,7 @@ route `head()` options.
   never injects raw HTML from the source, since package content is untrusted.
 - `src/cloudflare-workers.d.ts` types the `cloudflare:workers` env import structurally (the full
   `@cloudflare/workers-types` globals clash with the DOM lib); keep it in sync with the bindings
-  in `wrangler.toml`.
+  in `cloudflare.config.ts`.
 
 ## Domain structure
 
@@ -44,7 +44,25 @@ Following the workspace convention, each domain lives directly under `src/`:
 ## Developing
 
 Requires the registry Worker for data: `nx dev cpm-registry` in one terminal, `nx dev cpm-web` in
-another (the Cloudflare Vite plugin resolves the service binding against the concurrently running
-wrangler dev session through the local dev registry).
+another. The site reaches the registry over the `REGISTRY` service binding: local Workers find each
+other through a dev registry folder, and because Wrangler and the Cloudflare Vite plugin default to
+different ones, the `dev` and `preview` scripts of every Worker set `CLOUDFLARE_DEV_REGISTRY_PATH`
+to the repo's `.cloudflare/dev-registry`. Start the servers through those scripts; otherwise the
+binding answers 503 `Worker "cpm-registry" not found`.
+
+`pnpm run build` followed by `pnpm run preview` serves the production build the same way.
 
 Tests cover the pure logic (result paging, bundle parsing, JSend unwrapping): `nx test cpm-web`.
+
+## Configuration and deployment
+
+The Worker is configured in [`cloudflare.config.ts`](cloudflare.config.ts), which Cloudflare Vite
+plugin 2 reads instead of a `wrangler.toml`. `vite build` writes the Worker, its assets, and the
+resolved configuration to `.cloudflare/output`, and `cf deploy --prebuilt` uploads that folder
+(Wrangler cannot deploy it). Check a build without credentials or uploading anything with
+`pnpm exec cf deploy --prebuilt --dry-run`.
+
+Deploys are release-gated: a release that includes `cpm-web` runs the `deploy` script through
+[`deploy-worker.yml`](../../.github/workflows/deploy-worker.yml), which can also be started by hand.
+In CI, `cf deploy` stops instead of overwriting settings that were changed in the Cloudflare
+dashboard or through the API since the last deploy; move such changes into `cloudflare.config.ts`.

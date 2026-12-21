@@ -6,7 +6,7 @@
   "author": "chrille0313",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "CLOUDFLARE_DEV_REGISTRY_PATH=../../.cloudflare/dev-registry wrangler dev",
     "build": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy",
     "gen-types": "wrangler types --include-runtime=false",

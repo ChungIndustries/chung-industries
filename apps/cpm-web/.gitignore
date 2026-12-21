@@ -1,7 +1,7 @@
-# Wrangler local state (miniflare cache, observability traces)
-.wrangler/
+# Build output and local state (miniflare cache, observability traces)
+.cloudflare/
 
-# Local dev secrets for `wrangler dev`
+# Local dev secrets for `vite dev`
 .dev.vars
 .dev.vars.*
 
