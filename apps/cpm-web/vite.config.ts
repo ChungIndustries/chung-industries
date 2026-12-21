@@ -16,11 +16,6 @@ export default defineConfig({
       ignored: ["**/.cloudflare/**"],
     },
   },
-  environments: {
-    // The Cloudflare plugin turns these on by default, and `cf deploy` uploads
-    // every source map it finds in the build.
-    ssr: { build: { sourcemap: false } },
-  },
   plugins: [
     tailwindcss(),
     // The documented order for TanStack Start on Workers: cloudflare (bound to

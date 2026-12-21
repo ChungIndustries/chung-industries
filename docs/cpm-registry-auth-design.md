@@ -190,7 +190,7 @@ model does not fit an open public registry. Rejected.
 There is no identity primitive in Workers. There are useful pieces we should use regardless of which
 option above wins:
 
-- **Web Crypto** (`crypto.subtle`) for token hashing. Already available; `nodejs_compat` is on.
+- **Web Crypto** (`crypto.subtle`) for token hashing. Already available; Node.js compatibility is on.
 - **KV** as an optional cache for token verification, to keep the hot publish path off D1.
   Premature at current volume; note it and move on.
 - **WAF rate limiting rules**, or Better Auth's own rate limiter, on publish and token creation.

@@ -14,8 +14,7 @@ export default defineConfig({
   worker: {
     name: "cpm-web",
     entrypoint: "@tanstack/react-start/server-entry",
-    compatibilityDate: "2026-07-01",
-    compatibilityFlags: ["nodejs_compat"],
+    compatibilityDate: "2026-12-16",
     // Custom domains auto-create their DNS record and certificate on deploy; the
     // chungindustries.com zone lives in the same Cloudflare account.
     domains: ["cpm.chungindustries.com"],

@@ -7,15 +7,14 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
  *
  * The registry runs as a single Worker. Package metadata lives in D1 (the `DB`
  * binding) and tarball bytes live in R2 (the `BUCKET` binding); both are reached
- * via bindings, so there is no inter-service egress. `nodejs_compat` is enabled
- * for the `node:crypto` / `node:buffer` built-ins used when hashing tarballs.
+ * via bindings, so there is no inter-service egress. Hashing tarballs relies on
+ * `node:crypto`; this compatibility date turns Node.js built-ins on by default.
  */
 export default defineConfig({
   worker: {
     name: "cpm-registry",
     entrypoint,
-    compatibilityDate: "2026-07-01",
-    compatibilityFlags: ["nodejs_compat"],
+    compatibilityDate: "2026-12-16",
     // The registry's canonical URL (hardcoded in the cpm client and the OpenAPI
     // servers list). Custom domains auto-create their DNS record and certificate
     // on deploy; the chungindustries.com zone lives in the same Cloudflare account.

@@ -13,7 +13,7 @@ export default defineConfig({
   worker: {
     name: "chungindustries-docs",
     entrypoint,
-    compatibilityDate: "2026-07-01",
+    compatibilityDate: "2026-12-16",
     // Custom domains auto-create their DNS record and certificate on deploy; the
     // chungindustries.com zone lives in the same Cloudflare account.
     domains: ["docs.chungindustries.com"],
