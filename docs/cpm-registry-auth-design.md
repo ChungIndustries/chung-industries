@@ -190,7 +190,7 @@ model does not fit an open public registry. Rejected.
 There is no identity primitive in Workers. There are useful pieces we should use regardless of which
 option above wins:
 
-- **Web Crypto** (`crypto.subtle`) for token hashing. Already available; Node.js compatibility is on.
+- **Web Crypto** (`crypto.subtle`) for token hashing. Already available; `nodejs_compat` is on.
 - **KV** as an optional cache for token verification, to keep the hot publish path off D1.
   Premature at current volume; note it and move on.
 - **WAF rate limiting rules**, or Better Auth's own rate limiter, on publish and token creation.
@@ -588,7 +588,7 @@ registry copy) is not silently misleading.
 ### 9.4 Env and bindings
 
 The registry has no `env.ts` today because it had no secrets. Auth introduces four, set with
-`cf workers secrets update` and surfaced on the generated `Env` type:
+`wrangler secret put` and surfaced on the generated `Env` type:
 
 ```ts
 // src/env.ts
@@ -614,7 +614,7 @@ export function parseEnv(env: Env): z.infer<typeof envSchema> {
 }
 ```
 
-Declare the secrets in `cloudflare.config.ts`, which the `Env` type is inferred from.
+`pnpm gen-types` after declaring the secrets in `wrangler.toml`, and commit `worker-configuration.d.ts`.
 
 ### 9.5 Credential resolution
 

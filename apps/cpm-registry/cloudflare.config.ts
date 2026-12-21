@@ -7,8 +7,7 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
  *
  * The registry runs as a single Worker. Package metadata lives in D1 (the `DB`
  * binding) and tarball bytes live in R2 (the `BUCKET` binding); both are reached
- * via bindings, so there is no inter-service egress. Hashing tarballs relies on
- * `node:crypto`; this compatibility date turns Node.js built-ins on by default.
+ * via bindings, so there is no inter-service egress.
  */
 export default defineConfig({
   worker: {
@@ -21,12 +20,9 @@ export default defineConfig({
     domains: ["registry.cpm.chungindustries.com"],
     observability: { enabled: true },
     env: {
-      // The id printed by `cf d1 create`. The db:migrate scripts in package.json
-      // repeat it, because `cf d1 migrations` only accepts ids.
+      // The db:migrate scripts repeat this id: `cf d1 migrations` takes no names.
       DB: bindings.d1({ name: "cpm-registry", id: "73f092b2-4b77-4ae8-a039-ce354bb6f36d" }),
       BUCKET: bindings.r2({ name: "cpm-registry-tarballs" }),
-      // Only the names; values are set outside this file. An undeclared secret
-      // never reaches the Worker locally, and a deploy fails if one is missing.
       BETTER_AUTH_SECRET: bindings.secret(),
       BETTER_AUTH_URL: bindings.secret(),
       GITHUB_CLIENT_ID: bindings.secret(),

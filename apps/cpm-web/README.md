@@ -44,20 +44,13 @@ Following the workspace convention, each domain lives directly under `src/`:
 ## Developing
 
 Requires the registry Worker for data: `nx dev cpm-registry` in one terminal, `nx dev cpm-web` in
-another. The site reaches the registry over the `REGISTRY` service binding, which local Workers
-resolve through a dev registry they share automatically. Without the registry running, the binding
-answers 503 `Worker "cpm-registry" not found`.
+another. Without the registry running, requests to it answer 503 `Worker "cpm-registry" not found`.
 
 `pnpm run build` followed by `pnpm run preview` serves the production build the same way.
 
 Tests cover the pure logic (result paging, bundle parsing, JSend unwrapping): `nx test cpm-web`.
 
-## Configuration and deployment
-
-The Worker is configured in [`cloudflare.config.ts`](cloudflare.config.ts). `vite build` writes the
-Worker, its assets, and the resolved configuration to `.cloudflare/output`, and
-`cf deploy --prebuilt` uploads that folder. Check a build without credentials or uploading anything
-with `pnpm exec cf deploy --prebuilt --dry-run`.
+## Deployment
 
 Deploys are release-gated: a release that includes `cpm-web` runs the `deploy` script through
 [`deploy-worker.yml`](../../.github/workflows/deploy-worker.yml), which can also be started by hand.

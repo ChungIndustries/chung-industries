@@ -30,8 +30,6 @@ export const openApiBase = {
   ],
 };
 
-// `Env` is inferred from cloudflare.config.ts (`pnpm gen-types` writes .cloudflare/types),
-// so the bindings the code sees cannot drift from the ones the runtime injects.
 export const app = new OpenAPIHono<AppEnv>({
   // Input (params/query/body) validation failures become JSend `fail`.
   defaultHook: (result, c) => {

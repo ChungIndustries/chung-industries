@@ -6,13 +6,11 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   server: {
-    // Apart from cpm-web's 5173, which BETTER_AUTH_URL points at locally.
     port: 8787,
     strictPort: true,
-    // The host cpm-web and docs use for requests over their service binding.
+    // The host of requests over service bindings.
     allowedHosts: ["cpm-registry"],
   },
-  // A fixed debugger port per Worker: servers that start at the same moment
-  // (`pnpm dev` in the root) otherwise race for the default 9229 and one fails.
+  // Workers started together (`pnpm dev` in the root) race for the default port.
   plugins: [cloudflare({ inspectorPort: 9230 })],
 });

@@ -1,7 +1,7 @@
 # Build output and local state (miniflare cache, observability traces)
 .cloudflare/
 
-# Local state left over from Wrangler, which this project used before
+# Left over from Wrangler
 .wrangler/
 
 # Local dev secrets for `vite dev`
