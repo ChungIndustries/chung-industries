@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "cli": "workspace:*",
-    "tar": "^8.1.10"
+    "tar": "^8.1.12"
   },
   "nx": {
     "tags": [

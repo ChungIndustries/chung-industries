@@ -26,7 +26,7 @@ route `head()` options.
   never injects raw HTML from the source, since package content is untrusted.
 - `src/cloudflare-workers.d.ts` types the `cloudflare:workers` env import structurally (the full
   `@cloudflare/workers-types` globals clash with the DOM lib); keep it in sync with the bindings
-  in `wrangler.toml`.
+  in `cloudflare.config.ts`.
 
 ## Domain structure
 
@@ -44,7 +44,15 @@ Following the workspace convention, each domain lives directly under `src/`:
 ## Developing
 
 Requires the registry Worker for data: `nx dev cpm-registry` in one terminal, `nx dev cpm-web` in
-another (the Cloudflare Vite plugin resolves the service binding against the concurrently running
-wrangler dev session through the local dev registry).
+another. Without the registry running, requests to it answer 503 `Worker "cpm-registry" not found`.
+
+`pnpm run build` followed by `pnpm run preview` serves the production build the same way.
 
 Tests cover the pure logic (result paging, bundle parsing, JSend unwrapping): `nx test cpm-web`.
+
+## Deployment
+
+Deploys are release-gated: a release that includes `cpm-web` runs the `deploy` script through
+[`deploy-worker.yml`](../../.github/workflows/deploy-worker.yml), which can also be started by hand.
+In CI, `cf deploy` stops instead of overwriting settings that were changed in the Cloudflare
+dashboard or through the API since the last deploy; move such changes into `cloudflare.config.ts`.

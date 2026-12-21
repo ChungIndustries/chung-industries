@@ -1,8 +1,6 @@
 import { Scalar } from "@scalar/hono-api-reference";
 import { Hono } from "hono";
 
-// `Env` is generated from wrangler.toml by `pnpm gen-types` (worker-configuration.d.ts),
-// so the bindings the code sees cannot drift from the ones the runtime injects.
 const app = new Hono<{ Bindings: Env }>();
 
 app.get("/", (c) => c.redirect("/cpm-registry"));
