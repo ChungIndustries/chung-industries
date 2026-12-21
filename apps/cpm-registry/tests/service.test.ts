@@ -22,7 +22,9 @@ const text = (data: Uint8Array) => new TextDecoder().decode(data);
 
 /** A raw gzipped tarball of exactly the given files, no manifest injected. */
 function tgz(files: Record<string, string>): Uint8Array {
-  const tar = createTar(Object.entries(files).map(([name, data]) => ({ name, data })));
+  // Without a fixed mtime, equal files packed a second apart get different hashes.
+  const attrs = { mtime: 0 };
+  const tar = createTar(Object.entries(files).map(([name, data]) => ({ name, data, attrs })));
   return new Uint8Array(gzipSync(tar));
 }
 
