@@ -17,15 +17,15 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@commitlint/cli": "^20.5.0",
-    "@commitlint/config-conventional": "^21.2.2",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@nx/js": "24.1.1",
     "@workspace/lint-config": "workspace:*",
     "husky": "^9.1.7",
     "nx": "^24.1.1",
-    "oxfmt": "^0.62.0",
-    "oxlint": "^1.59.0",
-    "oxlint-tsgolint": "^7.0.2001"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000"
   },
   "engines": {
     "node": ">=24",

@@ -21,24 +21,24 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@better-auth/api-key": "1.7.7",
-    "@hono/zod-openapi": "^1.5.1",
-    "better-auth": "1.7.7",
-    "hono": "^4.13.11",
+    "@better-auth/api-key": "1.7.31",
+    "@hono/zod-openapi": "^1.6.4",
+    "better-auth": "1.7.31",
+    "hono": "^5.0.3",
     "nanotar": "^0.3.0",
-    "semver": "^7.7.4",
-    "zod": "^4.4.3"
+    "semver": "^7.8.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260707.1",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@total-typescript/tsconfig": "^1.0.4",
-    "@types/node": "^26.4.1",
-    "@types/semver": "^7.7.1",
+    "@types/node": "^26.6.12",
+    "@types/semver": "^7.8.0",
     "@workspace/lint-config": "workspace:*",
-    "tsx": "^4.23.12",
-    "typescript": "^7.0.2",
-    "vitest": "^5.0.0",
-    "wrangler": "^4.131.0",
-    "yaml": "^2.9.0"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0",
+    "yaml": "^2.9.1"
   }
 }

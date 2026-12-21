@@ -772,7 +772,7 @@ better-auth 1.6.25 with `@better-auth/api-key` 1.6.25:
   2820 KiB (449 KiB gzip). Comfortably under the Worker limit.
 - **`better-auth/minimal` does NOT work with the native D1 binding**: it bundles smaller
   (352 KiB gzip) and typechecks, but throws `BetterAuthError: Direct database connection requires
-Kysely` at runtime, because D1-native support rides on the Kysely path minimal tree-shakes away.
+  Kysely` at runtime, because D1-native support rides on the Kysely path minimal tree-shakes away.
   Use the full entry point (chosen), or minimal plus the Drizzle adapter (a new dependency, not
   worth it at this size).
 - **Schema generation works**, with one correction to this document: the standalone
@@ -860,7 +860,7 @@ Resolved 2026-09-07 (the three questions from the phase 4 kickoff, tracked as is
    nothing needs; and Better Auth's API key `permissions` are server-only, so no wider token ever
    existed to break.
 10. **`admin` is Better Auth's admin plugin.** `user.role` (`0010_admin.sql`), `adminRoles:
-["admin"]`, read by the session gateway; tokens never carry `admin`. Chosen over an env-seeded
+    ["admin"]`, read by the session gateway; tokens never carry `admin`. Chosen over an env-seeded
     id list (invisible in the data, one more secret to keep in sync) and over a bespoke column
     (the plugin's set-role endpoint is the management surface a column would have needed anyway).
     The first admin is set by hand in D1 after deploying the migration.

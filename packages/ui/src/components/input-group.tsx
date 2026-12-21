@@ -46,6 +46,7 @@ function InputGroupAddon({
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants>) {
   return (
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- mouse convenience only; the input is focusable itself
     <div
       role="group"
       data-slot="input-group-addon"
