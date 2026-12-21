@@ -1,3 +1,14 @@
+## 0.0.4 (2026-12-21)
+
+### 🩹 Fixes
+
+- Update dependencies to their latest versions, including hono 5, better-auth 1.7.31 and TanStack Start 1.170. ([d7b7c9c](https://github.com/ChungIndustries/chung-industries/commit/d7b7c9c))
+- Update dependencies with known security vulnerabilities, including better-auth 1.7.7, hono 4.13.11 and TanStack Start 1.169. ([#190](https://github.com/ChungIndustries/chung-industries/pull/190))
+
+### ❤️ Thank You
+
+- Christian Mattsson @chrille0313
+
 ## 0.0.3 (2026-08-26)
 
 ### 🩹 Fixes

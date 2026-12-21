@@ -1,3 +1,19 @@
+## 0.0.5 (2026-12-21)
+
+### 🚀 Features
+
+- Deprecated versions are badged in the versions list and the package index, and the package page shows the deprecation message for the version being viewed. ([57e51b2](https://github.com/ChungIndustries/chung-industries/commit/57e51b2))
+
+### 🩹 Fixes
+
+- Update dependencies to their latest versions, including hono 5, better-auth 1.7.31 and TanStack Start 1.170. ([d7b7c9c](https://github.com/ChungIndustries/chung-industries/commit/d7b7c9c))
+- Label the package search fields with a real label element, so clicking the search icon focuses the field without a script. ([d9d6b8e](https://github.com/ChungIndustries/chung-industries/commit/d9d6b8e))
+- Update dependencies with known security vulnerabilities, including better-auth 1.7.7, hono 4.13.11 and TanStack Start 1.169. ([#190](https://github.com/ChungIndustries/chung-industries/pull/190))
+
+### ❤️ Thank You
+
+- Christian Mattsson @chrille0313
+
 ## 0.0.4 (2026-09-07)
 
 ### 🚀 Features
