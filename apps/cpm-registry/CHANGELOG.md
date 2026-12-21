@@ -1,3 +1,13 @@
+## 0.0.10 (2026-12-21)
+
+### 🩹 Fixes
+
+- Build with Cloudflare Vite plugin 2 and deploy with the `cf` CLI instead of Wrangler. Deploys now include source maps, and the Workers run on compatibility date 2026-12-16. ([c95a772](https://github.com/ChungIndustries/chung-industries/commit/c95a772))
+
+### ❤️ Thank You
+
+- Christian Mattsson
+
 ## 0.0.9 (2026-12-21)
 
 ### 🚀 Features
